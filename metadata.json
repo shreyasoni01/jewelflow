@@ -1,0 +1,6 @@
+{
+  "name": "JewelFlow ERP",
+  "description": "Complete Jewellery Business Management ERP & Customer Jewellery Vault with live metal rates, multi-layer inventory, POS billing, Karigar job work, HUID hallmarking, and double-entry accounting.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

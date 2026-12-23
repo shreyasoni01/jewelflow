@@ -1,0 +1,5 @@
+{
+  "summary":  "Read-only complete technology stack audit of the JewelFlow ERP codebase covering frontend, backend, database, authentication/security, PDF/Excel/QR/barcode engines, external integrations, dev/testing tooling, deployment stack, complete dependency inventory across all 3 package.json manifests, project architecture, and verified technical issues/recommendations.",
+  "updatedAt":  "2026-12-23T08:33:00.380422269Z",
+  "userFacing":  true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "jewelflow-erp",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JewelFlow Smart Jewellery ERP — Unified React 19 + TypeScript + Express + MySQL 8.4 LTS",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "PORT=3000 node backend/server.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "PORT=3000 node backend/server.js",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run typecheck",
+    "migrate": "npm --prefix backend run migrate",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

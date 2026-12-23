@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --jf-canvas: #FAF8F4;
+  --jf-surface: #FFFFFF;
+  --jf-sidebar: #12141A;
+  --jf-border: #E6E0D4;
+  --jf-ink: #1C1917;
+  --jf-muted: #686259;
+  --jf-gold: #B68938;
+  --jf-gold-dark: #8F6824;
+  --jf-gold-soft: #F5EFE2;
+}
+
+.dark {
+  color-scheme: dark;
+  --jf-canvas: #0D0F14;
+  --jf-surface: #151820;
+  --jf-sidebar: #0B0D11;
+  --jf-border: #282C38;
+  --jf-ink: #F3EFE6;
+  --jf-muted: #A39B8F;
+  --jf-gold: #D4A955;
+  --jf-gold-dark: #E8C882;
+  --jf-gold-soft: rgba(201, 158, 76, 0.14);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--jf-canvas);
+  color: var(--jf-ink);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+@layer base {
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .dark select,
+  .dark textarea {
+    background-color: #1C2029;
+    border-color: #282C38;
+    color: #F3EFE6;
+  }
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #7D766B;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6CFC2;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2F3443;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B68938;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 6mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  html.dark,
+  body,
+  body.dark {
+    width: 100% !important;
+    min-width: 0 !important;
+    background: #FFFFFF !important;
+    color: #1C1917 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    zoom: 1 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.jf-printing-modal > *:not(.jf-printable-modal-host) {
+    display: none !important;
+  }
+  body.jf-printing-modal .jf-printable-modal-host {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .jf-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+    color: #1C1917 !important;
+  }
+  .jf-print-sheet-landscape {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 12px !important;
+  }
+  .jf-print-sheet-landscape .jf-invoice-table-wrap {
+    overflow: visible !important;
+  }
+  .jf-print-sheet-landscape .jf-invoice-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+  }
+  .jf-print-sheet-landscape .jf-invoice-table th {
+    font-size: 9px !important;
+    padding: 6px 4px !important;
+  }
+  .jf-print-sheet-landscape .jf-invoice-table td {
+    padding: 6px 4px !important;
+  }
+  .jf-print-sheet-portrait {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 10.5px !important;
+  }
+  .jf-print-sheet-portrait .jf-invoice-table-wrap {
+    overflow: visible !important;
+  }
+  .jf-print-sheet-portrait .jf-invoice-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    font-size: 7.8px !important;
+    line-height: 1.25 !important;
+  }
+  .jf-print-sheet-portrait .jf-invoice-table th,
+  .jf-print-sheet-portrait .jf-invoice-table td {
+    padding: 3.5px 2px !important;
+  }
+  .jf-print-sheet-80mm {
+    width: 76mm !important;
+    max-width: 76mm !important;
+    font-size: 10.5px !important;
+  }
+  .jf-print-sheet-58mm {
+    width: 54mm !important;
+    max-width: 54mm !important;
+    font-size: 9.5px !important;
+  }
+  .jf-print-sheet.jf-label-exact-mm {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .jf-print-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  .jf-print-sheet thead {
+    display: table-header-group !important;
+  }
+  .jf-print-sheet tfoot {
+    display: table-row-group !important;
+  }
+  .jf-print-sheet tr,
+  .jf-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .jf-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+}
