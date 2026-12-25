@@ -197,6 +197,12 @@ export default function LoginView() {
             Role-based access & audit logging enabled
           </span>
         </div>
+
+        <div className="absolute bottom-1 right-4 z-10">
+          <span className="text-[9px] tracking-wider uppercase text-[#C99E4C]">
+            POWERED BY Shreya Soni    
+          </span>
+        </div>
       </div>
 
       {/* Right Authentication Panel */}
